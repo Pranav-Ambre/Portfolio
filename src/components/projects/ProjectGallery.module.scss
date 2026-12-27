@@ -1,0 +1,53 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-6) var(--space-8);
+}
+
+// Same look as the Home page skill filters.
+.filter {
+  composes: filter from "../home/SkillsOverview.module.scss";
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+  gap: var(--space-8);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-6);
+}
+
+.category,
+.tech {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.category {
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-size: var(--text-xl);
+}

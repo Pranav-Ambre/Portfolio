@@ -1,0 +1,93 @@
+@use "../../styles/breakpoints" as bp;
+
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+
+  @include bp.up("lg") {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-16);
+  }
+}
+
+.details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    display: block;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+
+  button {
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.6;
+    }
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+
+  label {
+    font-weight: 600;
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3);
+  border: 1px solid #8a90a0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  resize: vertical;
+
+  &[aria-invalid="true"] {
+    border-color: #b42318;
+  }
+}
+
+.error,
+.success {
+  margin: 0;
+  font-weight: 600;
+}
+
+.error {
+  color: #b42318;
+}
+
+.success {
+  color: #1d6b3a;
+}
+
+// Kept off screen instead of hidden, so simple bots still find it.
+.trap {
+  position: absolute;
+  left: -9999px;
+}

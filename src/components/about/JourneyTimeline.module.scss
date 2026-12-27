@@ -1,0 +1,55 @@
+.section {
+  padding-block: var(--space-8);
+}
+
+.timeline {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// The left border is the timeline; each item places a dot on it.
+.item {
+  position: relative;
+  margin-left: var(--space-2);
+  padding: 0 0 var(--space-8) var(--space-8);
+  border-left: 2px solid var(--color-border);
+
+  &:last-child {
+    border-left-color: transparent;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: -0.5625rem;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--color-navy);
+    border-radius: 50%;
+    background: var(--color-paper);
+  }
+}
+
+.when {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.description {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}

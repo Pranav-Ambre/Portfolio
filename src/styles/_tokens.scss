@@ -1,0 +1,53 @@
+@use "breakpoints" as bp;
+
+:root {
+  color-scheme: light;
+
+  // Colors
+  --color-paper: #f7f8f9;
+  --color-surface: #ffffff;
+  --color-backdrop: #cbcbcb;
+  --color-ink: #141a2e;
+  --color-ink-muted: #4a5268;
+  --color-navy: #232c52;
+  --color-accent: #5565a8;
+  --color-border: #dde0e6;
+
+  // Font families
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+
+  // Type scale (fluid for large sizes)
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+
+  // Spacing (4px base)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  // Layout and shape
+  --container-max: 75rem;
+  --gutter: var(--space-4);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 3px rgb(20 26 46 / 8%);
+
+  @include bp.up("md") {
+    --gutter: var(--space-8);
+  }
+
+  @include bp.up("lg") {
+    --gutter: var(--space-12);
+  }
+}

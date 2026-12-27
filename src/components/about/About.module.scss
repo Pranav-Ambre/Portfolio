@@ -1,0 +1,60 @@
+@use "../../styles/breakpoints" as bp;
+
+.intro {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.lead {
+  font-size: var(--text-xl);
+  line-height: 1.45;
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Dates sit in their own column on wider screens.
+.row {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border);
+
+  @include bp.up("md") {
+    grid-template-columns: 14rem 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.period {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.name {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-lg);
+}
+
+.place {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.points {
+  max-width: 65ch;
+  margin: 0;
+  padding-left: var(--space-6);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}

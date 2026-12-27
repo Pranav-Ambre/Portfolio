@@ -1,0 +1,60 @@
+@use "../../styles/breakpoints" as bp;
+
+// Category name on the left, its entries on the right.
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--color-border);
+
+  @include bp.up("lg") {
+    grid-template-columns: 18rem 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.category {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.item {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.event {
+  margin-bottom: var(--space-2);
+}
+
+.result {
+  margin-bottom: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+
+  dt {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
