@@ -1,19 +1,21 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll } from "motion/react";
+
 import { journey } from "@/data/journey";
 import styles from "./JourneyTimeline.module.scss";
+
+const curvePath =
+  "M50 0 C50 55 72 110 50 166 C28 222 28 277 50 333 C72 389 72 444 50 500 C28 556 28 611 50 667 C72 722 72 778 50 833 C28 889 28 944 50 1000";
 
 export default function JourneyTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 60%", "end 60%"],
+    offset: ["start 65%", "end 65%"],
   });
-
-  const markerTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section
@@ -24,7 +26,9 @@ export default function JourneyTimeline() {
       <div className={styles.container}>
         <header className={styles.header}>
           <span className={styles.eyebrow}>MY STORY</span>
+
           <h2 id="journey-title">My Journey</h2>
+
           <p>
             A timeline of the experiences, milestones and learning that have
             shaped my journey as a developer.
@@ -32,13 +36,32 @@ export default function JourneyTimeline() {
         </header>
 
         <div className={styles.timeline}>
-          <div className={styles.track}>
-            <div className={styles.trackLine} />
+          <div className={styles.track} aria-hidden="true">
+            {/* Desktop curved timeline */}
+            <svg
+              className={styles.trackSvg}
+              viewBox="0 0 100 1000"
+              preserveAspectRatio="none"
+            >
+              <path className={styles.trackBase} d={curvePath} />
+
+              <motion.path
+                className={styles.trackActive}
+                d={curvePath}
+                style={{
+                  pathLength: scrollYProgress,
+                }}
+              />
+            </svg>
+
+            {/* Mobile straight timeline */}
+            <div className={styles.mobileTrackBase} />
 
             <motion.div
-              className={styles.movingPointer}
-              style={{ top: markerTop }}
-              aria-hidden="true"
+              className={styles.mobileTrackActive}
+              style={{
+                scaleY: scrollYProgress,
+              }}
             />
           </div>
 

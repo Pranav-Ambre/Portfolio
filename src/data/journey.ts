@@ -32,4 +32,9 @@ export const journey: readonly Milestone[] = [
     title: "Smart India Hackathon internal winner",
     description: "Selected to represent the college at the national level.",
   },
+  {
+    when: "2026",
+    title: "abc",
+    description: "xyz",
+  },
 ];
