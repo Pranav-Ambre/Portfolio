@@ -92,7 +92,7 @@ export default function Hero() {
         <div className={styles.visual}>
           <div className={styles.portrait}>
             <Image
-              src="/images/pranav.png"
+              src="/images/pranav.webp"
               alt="Portrait of Pranav Ambre"
               width={1023}
               height={1280}
