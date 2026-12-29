@@ -3,8 +3,8 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import ScrollReveal from "@/components/motion/ScrollReveal";
-import SmoothScroll from "@/components/motion/SmoothScroll";
+// import ScrollReveal from "@/components/motion/ScrollReveal";
+// import SmoothScroll from "@/components/motion/SmoothScroll";
 import "./globals.scss";
 
 const bricolage = Bricolage_Grotesque({
@@ -40,8 +40,8 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
-        <SmoothScroll />
-        <ScrollReveal />
+        {/* <SmoothScroll />
+        <ScrollReveal /> */}
       </body>
     </html>
   );
