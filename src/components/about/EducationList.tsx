@@ -7,6 +7,7 @@ export default function EducationList() {
       <div className={styles.container}>
         <div className={styles.header}>
           <span className={styles.eyebrow}>ACADEMIC BACKGROUND</span>
+
           <h2 id="education-title">Education</h2>
         </div>
 
@@ -21,7 +22,9 @@ export default function EducationList() {
 
                 <div className={styles.details}>
                   <h3>{course}</h3>
+
                   <p className={styles.institution}>{institution}</p>
+
                   <p className={styles.description}>{description}</p>
                 </div>
 
