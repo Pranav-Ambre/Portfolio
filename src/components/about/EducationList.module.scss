@@ -1,0 +1,150 @@
+@use "../../styles/breakpoints" as bp;
+
+.section {
+  width: 100%;
+  padding: 3.5rem 0 4rem;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 76rem);
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 1.75rem;
+
+  h2 {
+    margin: 0.5rem 0 0;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.list {
+  border-top: 1px solid var(--color-border);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  span {
+    color: var(--color-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
+.details {
+  h3 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+}
+
+.institution {
+  margin: 0.4rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.result {
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.1rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgb(37 99 235 / 15%);
+    border-radius: 0.45rem;
+    background: rgb(37 99 235 / 5%);
+    color: var(--color-accent-strong);
+    font-size: 0.8rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+}
+
+.description {
+  max-width: 58rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 48rem) {
+  .section {
+    padding-block: 2.75rem 3rem;
+  }
+
+  .item {
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem 1rem;
+    padding-block: 1.4rem;
+  }
+
+  .period {
+    grid-column: 1 / -1;
+  }
+
+  .details {
+    grid-column: 1;
+  }
+
+  .result {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+}
+
+@media (max-width: 25rem) {
+  .item {
+    grid-template-columns: 1fr;
+  }
+
+  .period,
+  .details,
+  .result {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .result {
+    justify-self: start;
+  }
+}
