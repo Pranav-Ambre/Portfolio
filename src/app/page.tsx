@@ -17,9 +17,8 @@ export default function HomePage() {
       </ScrollReveal>
 
       {/* PROJECTS */}
-      <ScrollReveal>
-        <FeaturedProjects />
-      </ScrollReveal>
+
+      <FeaturedProjects />
 
       {/* SKILLS */}
       <ScrollReveal>
