@@ -1,81 +1,300 @@
 @use "../../styles/breakpoints" as bp;
 
+/* ========================================
+   PAGE
+======================================== */
+
+.page {
+  width: 100%;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  max-width: 760px;
+  padding: 1.5rem 0 2rem;
+  border-bottom: 1px solid var(--color-border);
+
+  h1 {
+    margin: 0.7rem 0 0.8rem;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+  }
+
+  > p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--color-ink-muted);
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
 .layout {
   display: grid;
-  gap: var(--space-12);
-  margin-top: var(--space-8);
+  grid-template-columns: 0.85fr 1.25fr;
+  align-items: start;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
 
-  @include bp.up("lg") {
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--space-16);
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ========================================
+   CONTACT CARD
+======================================== */
+
+.contactCard,
+.formCard {
+  min-width: 0;
+  padding: 1.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface);
+}
+
+.contactCard {
+  h2 {
+    margin: 0 0 0.9rem;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 650;
   }
 }
 
-.details {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.contactList {
+  display: flex;
+  flex-direction: column;
+}
 
-  li {
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--color-border);
-    overflow-wrap: anywhere;
+.contactItem {
+  display: block;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+  text-decoration: none;
+
+  &:hover .contactValue {
+    color: var(--color-accent);
+  }
+}
+
+.contactLabel {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-ink-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.contactValue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+/* ========================================
+   RESUME BUTTON
+======================================== */
+
+.resumeArea {
+  margin-top: 1.2rem;
+}
+
+.resumeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 180ms ease;
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
   }
 
-  span {
-    display: block;
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ========================================
+   FORM CARD
+======================================== */
+
+.formCard {
+  padding: 1.8rem;
+}
+
+.formHeading {
+  margin-bottom: 1.6rem;
+
+  h2 {
+    margin: 0.5rem 0;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 0;
     color: var(--color-ink-muted);
-    font-size: var(--text-sm);
+    font-size: 0.8rem;
+    line-height: 1.65;
   }
 }
+
+/* ========================================
+   CONTACT FORM
+======================================== */
 
 .form {
   display: grid;
-  gap: var(--space-4);
-  justify-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  justify-items: stretch;
 
-  button {
-    cursor: pointer;
-    font: inherit;
+  button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 42px;
+    padding: 0.7rem 1.1rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
     font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease;
+
+    &:hover:not(:disabled) {
+      background: var(--color-accent-strong);
+    }
 
     &:disabled {
       cursor: wait;
       opacity: 0.6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 3px;
     }
   }
 }
 
 .field {
   display: grid;
-  gap: var(--space-2);
-  width: 100%;
+  gap: 0.45rem;
+  min-width: 0;
+
+  &:nth-child(3),
+  &:nth-child(4) {
+    grid-column: 1 / -1;
+  }
 
   label {
-    font-weight: 600;
+    color: var(--color-ink);
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
   }
 }
 
 .input {
   width: 100%;
-  min-height: 2.75rem;
-  padding: var(--space-3);
-  border: 1px solid #8a90a0;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  min-height: 43px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--color-surface-muted);
   color: var(--color-ink);
-  font: inherit;
-  resize: vertical;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+
+  &::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 0.7;
+  }
+
+  &:focus {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 9%);
+  }
 
   &[aria-invalid="true"] {
     border-color: #b42318;
   }
+
+  &[name="message"] {
+    min-height: 125px;
+    resize: vertical;
+  }
 }
+
+/* ========================================
+   FORM STATUS
+======================================== */
 
 .error,
 .success {
   margin: 0;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .error {
@@ -86,8 +305,80 @@
   color: #1d6b3a;
 }
 
-// Kept off screen instead of hidden, so simple bots still find it.
+.form > .error,
+.form > .success {
+  grid-column: 1 / -1;
+}
+
+.form > button[type="submit"] {
+  justify-self: end;
+}
+
 .trap {
   position: absolute;
   left: -9999px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+
+  .formCard {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding-top: 1rem;
+
+    h1 {
+      font-size: clamp(1.9rem, 9vw, 2.5rem);
+    }
+
+    > p {
+      font-size: 0.86rem;
+    }
+  }
+
+  .layout {
+    margin-top: 1.5rem;
+  }
+
+  .contactCard,
+  .formCard {
+    padding: 1.2rem;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .field {
+    grid-column: 1 / -1;
+  }
+
+  .form > button[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactValue,
+  .resumeButton,
+  .input,
+  .form button {
+    transition: none;
+  }
 }
