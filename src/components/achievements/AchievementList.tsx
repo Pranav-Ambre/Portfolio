@@ -1,50 +1,116 @@
-import { achievements, type Achievement } from "@/data/achievements";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+
+import {
+  achievements,
+  type Achievement,
+  type AchievementCategory,
+} from "@/data/achievements";
+
+import AchievementDetailsModal from "./AchievementDetailsModal";
 import styles from "./AchievementList.module.scss";
 
-const categories: readonly Achievement["category"][] = [
+type FilterCategory = "All" | AchievementCategory;
+
+const categories: FilterCategory[] = [
+  "All",
   "Hackathons",
   "Competitions",
   "Certifications",
 ];
 
 export default function AchievementList() {
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
+
+  const [selectedAchievement, setSelectedAchievement] =
+    useState<Achievement | null>(null);
+
+  const filteredAchievements = achievements.filter(
+    (achievement) =>
+      activeCategory === "All" || achievement.category === activeCategory,
+  );
+
   return (
     <>
-      {categories.map((category) => (
-        <section
-          key={category}
-          className={styles.section}
-          aria-labelledby={category}
-        >
-          <h2 id={category} className={styles.category}>
-            {category}
-          </h2>
-
-          <div>
-            {achievements
-              .filter((item) => item.category === category)
-              .map(({ title, event, summary, sampleDetails }) => (
-                <article key={event} className={styles.item}>
-                  <h3 className={styles.event}>{event}</h3>
-                  <p className={styles.result}>{title}</p>
-                  <p>{summary}</p>
-
-                  <dl className={styles.details}>
-                    {sampleDetails.map(({ label, value }) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className={styles.note}>
-                    Placeholder details, to be replaced.
-                  </p>
-                </article>
-              ))}
+      <section className={styles.collection}>
+        <div className={styles.toolbar}>
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="Filter achievements"
+          >
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`${styles.filter} ${
+                  activeCategory === category ? styles.activeFilter : ""
+                }`}
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
           </div>
-        </section>
-      ))}
+
+          <span className={styles.count}>
+            {String(filteredAchievements.length).padStart(2, "0")} ITEMS
+          </span>
+        </div>
+
+        <div className={styles.grid}>
+          {filteredAchievements.map((achievement) => (
+            <article key={achievement.event} className={styles.card}>
+              <div className={styles.imageWrapper}>
+                <Image
+                  src={achievement.image}
+                  alt={`${achievement.event} achievement`}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw"
+                  className={styles.image}
+                />
+              </div>
+
+              <div className={styles.cardBody}>
+                <span className={styles.category}>{achievement.category}</span>
+
+                <h2 className={styles.title}>{achievement.event}</h2>
+
+                <p className={styles.result}>{achievement.title}</p>
+
+                <p className={styles.description}>{achievement.summary}</p>
+
+                <button
+                  type="button"
+                  className={styles.cardFooter}
+                  onClick={() => setSelectedAchievement(achievement)}
+                >
+                  <span>View Story</span>
+                  <ArrowUpRight size={15} />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filteredAchievements.length === 0 && (
+          <p className={styles.empty}>
+            No achievements available in this category.
+          </p>
+        )}
+      </section>
+
+      {selectedAchievement && (
+        <AchievementDetailsModal
+          achievement={selectedAchievement}
+          onClose={() => setSelectedAchievement(null)}
+        />
+      )}
     </>
   );
 }
