@@ -1,12 +1,10 @@
-
+import Link from "next/link";
+import { ArrowUpRight, Download } from "lucide-react";
 import styles from "./AboutIntro.module.scss";
 
 export default function AboutIntro() {
   return (
-    <section
-      className={styles.intro}
-      aria-labelledby="about-heading"
-    >
+    <section className={styles.intro} aria-labelledby="about-heading">
       <div className={styles.container}>
         <div className={styles.header}>
           <span className={styles.eyebrow}>ABOUT ME</span>
@@ -20,19 +18,33 @@ export default function AboutIntro() {
         <div className={styles.content}>
           <div className={styles.mainText}>
             <p>
-              I'm Pranav Ambre, an Information Technology student
-              and developer based in Pune, India. I enjoy building
-              full-stack web applications and exploring how
-              artificial intelligence can solve practical problems.
+              I'm Pranav Ambre, an Information Technology student and developer
+              based in Pune, India. I enjoy building full-stack web applications
+              and exploring how artificial intelligence can solve practical
+              problems.
             </p>
 
             <p>
-              My approach to development is centred around
-              continuous learning, problem-solving, and turning
-              ideas into useful, reliable products. I enjoy
-              experimenting with technologies and working on
-              projects that challenge me to grow as an engineer.
+              My approach to development is centred around continuous learning,
+              problem-solving, and turning ideas into useful, reliable products.
+              I enjoy experimenting with technologies and working on projects
+              that challenge me to grow as an engineer.
             </p>
+            <div className={styles.actions}>
+              <a
+                href="/Pranav-Ambre-Resume.pdf"
+                download="Pranav-Ambre-Resume.pdf"
+                className={styles.primaryButton}
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
+
+              <Link href="/contact" className={styles.secondaryButton}>
+                Get in Touch
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
           </div>
 
           <aside className={styles.profile}>
