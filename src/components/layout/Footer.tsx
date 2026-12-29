@@ -74,11 +74,6 @@ export default function Footer() {
           <p className={styles.copy}>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-
-          <Link href="/#top" className={styles.backToTop}>
-            Back to top
-            <ArrowUp size={15} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </footer>
