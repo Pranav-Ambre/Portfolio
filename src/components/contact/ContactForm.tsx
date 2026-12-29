@@ -29,8 +29,18 @@ const fields: readonly {
     autoComplete: "email",
     maxLength: 254,
   },
-  { name: "subject", label: "Subject", type: "text", maxLength: 120 },
-  { name: "message", label: "Message", type: "textarea", maxLength: 3000 },
+  {
+    name: "subject",
+    label: "Subject",
+    type: "text",
+    maxLength: 120,
+  },
+  {
+    name: "message",
+    label: "Message",
+    type: "textarea",
+    maxLength: 3000,
+  },
 ];
 
 export default function ContactForm() {
@@ -43,6 +53,9 @@ export default function ContactForm() {
     <form action={formAction} className={styles.form} noValidate>
       {fields.map(({ name, label, type, ...rest }) => {
         const error = state.errors?.[name]?.[0];
+
+        const isFullWidth = name === "subject" || name === "message";
+
         const props = {
           ...rest,
           id: name,
@@ -55,13 +68,18 @@ export default function ContactForm() {
         };
 
         return (
-          <div key={name} className={styles.field}>
+          <div
+            key={name}
+            className={`${styles.field} ${isFullWidth ? styles.fieldFull : ""}`}
+          >
             <label htmlFor={name}>{label}</label>
+
             {type === "textarea" ? (
-              <textarea {...props} rows={6} />
+              <textarea {...props} rows={5} />
             ) : (
               <input {...props} type={type} />
             )}
+
             {error && (
               <p id={`${name}-error`} className={styles.error}>
                 {error}
@@ -71,6 +89,7 @@ export default function ContactForm() {
         );
       })}
 
+      {/* Honeypot field for spam protection */}
       <div className={styles.trap} aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -87,15 +106,16 @@ export default function ContactForm() {
         className="button button-primary"
         disabled={isPending}
       >
-        <Send size={18} aria-hidden="true" />
-        {isPending ? "Sending…" : "Send message"}
+        <Send size={17} aria-hidden="true" />
+        {isPending ? "Sending..." : "Send Message"}
       </button>
 
       <p
         role="status"
+        aria-live="polite"
         className={state.status === "error" ? styles.error : styles.success}
       >
-        {!isPending && state.message}
+        {!isPending ? state.message : ""}
       </p>
     </form>
   );

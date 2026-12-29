@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Mail, ExternalLink, Download } from "lucide-react";
+import { Mail, ExternalLink } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import ContactForm from "@/components/contact/ContactForm";
 import styles from "@/components/contact/Contact.module.scss";
 import { siteConfig } from "@/data/site";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -52,7 +52,7 @@ export default function ContactPage() {
       </header>
 
       <div className={styles.layout}>
-        <div className={styles.sidebar}>
+        <aside className={styles.sidebar}>
           <section className={styles.contactCard}>
             <h2>Direct Channels</h2>
 
@@ -73,32 +73,24 @@ export default function ContactPage() {
                     <span className={styles.contactValue}>
                       {item.value}
                       <Icon size={14} />
+
                       {item.external && <ExternalLink size={13} />}
                     </span>
                   </a>
                 );
               })}
             </div>
-
-            <div className={styles.resumeArea}>
-              <a
-                href={siteConfig.resumeUrl}
-                download
-                className={styles.resumeButton}
-              >
-                <Download size={16} />
-                Download Resume
-              </a>
-            </div>
           </section>
-        </div>
+        </aside>
 
         <section className={styles.formCard}>
           <div className={styles.formHeading}>
             <span className={styles.eyebrow}>GET IN TOUCH</span>
+
             <h2>Send a Message</h2>
+
             <p>
-              Have an opportunity or an interesting idea? Let's start a
+              Have an opportunity or an interesting idea? Let&apos;s start a
               conversation.
             </p>
           </div>
