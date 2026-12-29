@@ -55,7 +55,7 @@ export default function FeaturedProjects() {
             <span className={styles.eyebrow}>SELECTED WORK</span>
 
             <h2 id="featured-title" className={styles.title}>
-              Things I've <span>built.</span>
+              Things I&apos;ve <span>built.</span>
             </h2>
 
             <p className={styles.subtitle}>

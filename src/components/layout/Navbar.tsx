@@ -66,7 +66,7 @@ export default function Navbar() {
           className={styles.contactButton}
           onClick={() => setIsOpen(false)}
         >
-          Let's Talk
+          Let&apos;s Talk
           <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
 
@@ -106,7 +106,7 @@ export default function Navbar() {
                 className={styles.mobileContact}
                 onClick={() => setIsOpen(false)}
               >
-                Let's Talk
+                Let&apos;s Talk
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </motion.div>

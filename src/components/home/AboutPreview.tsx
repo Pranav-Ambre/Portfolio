@@ -46,10 +46,10 @@ export default function AboutPreview() {
           </h2>
 
           <p className={styles.paragraph}>
-            I'm Pranav Ambre, an Information Technology engineering student with
-            a diploma background in IT. My journey in technology is driven by
-            curiosity, continuous learning and a passion for building practical
-            software solutions.
+            I&apos;m Pranav Ambre, an Information Technology engineering student
+            with a diploma background in IT. My journey in technology is driven
+            by curiosity, continuous learning and a passion for building
+            practical software solutions.
           </p>
 
           <p className={styles.paragraph}>

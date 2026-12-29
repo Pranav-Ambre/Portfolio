@@ -13,7 +13,7 @@ export default function Hero() {
         {/* LEFT: INTRODUCTION */}
         <div className={styles.introduction}>
           <div className={styles.introContent}>
-            <p className={styles.greeting}>HEY, I'M</p>
+            <p className={styles.greeting}>HEY, I&apos;M</p>
 
             <h1 id="hero-title" className={styles.name}>
               PRANAV<span>.</span>
@@ -73,7 +73,7 @@ export default function Hero() {
               </Link>
 
               <Link href="/contact" className={styles.secondaryButton}>
-                Let's connect
+                Let&apos;s connect
               </Link>
 
               <a
