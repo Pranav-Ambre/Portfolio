@@ -182,14 +182,18 @@
   font-size: 0.8rem;
   font-weight: 650;
   cursor: pointer;
-  transition: 180ms ease;
+  transition: color 180ms ease;
 
   span {
     transition: transform 180ms ease;
   }
 
-  &:hover span {
-    transform: translate(3px, -3px);
+  &:hover {
+    color: var(--color-accent-strong);
+
+    span {
+      transform: translate(3px, -3px);
+    }
   }
 
   &:focus-visible {

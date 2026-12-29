@@ -1,13 +1,16 @@
+
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
+
 import {
   projectFilters,
   projects,
   type Project,
   type ProjectFilter,
 } from "@/data/projects";
+
 import ProjectLinks from "./ProjectLinks";
 import ProjectDetailsModal from "./ProjectDetailsModal";
 import styles from "./ProjectGallery.module.scss";
@@ -17,13 +20,16 @@ type ActiveFilter = ProjectFilter | "All";
 const filters: readonly ActiveFilter[] = ["All", ...projectFilters];
 
 export default function ProjectGallery() {
-  const [activeFilter, setActiveFilter] = useState<ActiveFilter>("All");
+  const [activeFilter, setActiveFilter] =
+    useState<ActiveFilter>("All");
 
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<Project | null>(null);
 
   const visibleProjects = projects.filter(
     (project) =>
-      activeFilter === "All" || project.filters.includes(activeFilter),
+      activeFilter === "All" ||
+      project.filters.includes(activeFilter),
   );
 
   return (
@@ -70,16 +76,21 @@ export default function ProjectGallery() {
               </div>
 
               <div className={styles.cardBody}>
-                <span className={styles.category}>{project.category}</span>
+                <span className={styles.category}>
+                  {project.category}
+                </span>
 
                 <h2 className={styles.title}>{project.title}</h2>
 
-                <p className={styles.description}>{project.description}</p>
+                <p className={styles.description}>
+                  {project.description}
+                </p>
 
                 <div className={styles.technologyList}>
                   {project.tech.slice(0, 4).map((technology) => (
                     <span key={technology}>{technology}</span>
                   ))}
+
                   {project.tech.length > 4 && (
                     <span>+{project.tech.length - 4}</span>
                   )}
