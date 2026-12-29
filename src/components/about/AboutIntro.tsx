@@ -18,10 +18,10 @@ export default function AboutIntro() {
         <div className={styles.content}>
           <div className={styles.mainText}>
             <p>
-              I'm Pranav Ambre, an Information Technology student and developer
-              based in Pune, India. I enjoy building full-stack web applications
-              and exploring how artificial intelligence can solve practical
-              problems.
+              I&apos;m Pranav Ambre, an Information Technology student and
+              developer based in Pune, India. I enjoy building full-stack web
+              applications and exploring how artificial intelligence can solve
+              practical problems.
             </p>
 
             <p>

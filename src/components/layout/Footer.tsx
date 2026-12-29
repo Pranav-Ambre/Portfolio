@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { navItems, siteConfig } from "@/data/site";
 import styles from "./Footer.module.scss";
