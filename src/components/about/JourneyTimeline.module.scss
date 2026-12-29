@@ -52,6 +52,7 @@
   width: 5rem;
   transform: translateX(-50%);
   pointer-events: none;
+  z-index: 0;
 }
 
 .trackSvg {
@@ -87,6 +88,7 @@
 
 .item {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
   align-items: center;

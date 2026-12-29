@@ -10,19 +10,16 @@ const curvePath =
   "M50 0 C50 55 72 110 50 166 C28 222 28 277 50 333 C72 389 72 444 50 500 C28 556 28 611 50 667 C72 722 72 778 50 833 C28 889 28 944 50 1000";
 
 export default function JourneyTimeline() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
 
+  // Measure only the actual timeline container.
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 65%", "end 65%"],
+    target: timelineRef,
+    offset: ["start 85%", "end 85%"],
   });
 
   return (
-    <section
-      ref={sectionRef}
-      className={styles.section}
-      aria-labelledby="journey-title"
-    >
+    <section className={styles.section} aria-labelledby="journey-title">
       <div className={styles.container}>
         <header className={styles.header}>
           <span className={styles.eyebrow}>MY STORY</span>
@@ -35,7 +32,7 @@ export default function JourneyTimeline() {
           </p>
         </header>
 
-        <div className={styles.timeline}>
+        <div ref={timelineRef} className={styles.timeline}>
           <div className={styles.track} aria-hidden="true">
             {/* Desktop curved timeline */}
             <svg
@@ -43,8 +40,10 @@ export default function JourneyTimeline() {
               viewBox="0 0 100 1000"
               preserveAspectRatio="none"
             >
+              {/* Permanent light-grey line */}
               <path className={styles.trackBase} d={curvePath} />
 
+              {/* Dark line revealed according to scroll progress */}
               <motion.path
                 className={styles.trackActive}
                 d={curvePath}
@@ -70,7 +69,7 @@ export default function JourneyTimeline() {
               className={`${styles.item} ${
                 index % 2 === 0 ? styles.left : styles.right
               }`}
-              key={item.title}
+              key={`${item.when}-${item.title}`}
             >
               <div className={styles.card}>
                 <div className={styles.cardTop}>
