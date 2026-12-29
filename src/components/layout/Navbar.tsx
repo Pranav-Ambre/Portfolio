@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type KeyboardEvent } from "react";
@@ -12,10 +12,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
+
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
 
-  // Close the menu whenever the page changes (including back/forward).
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setIsOpen(false);
@@ -26,33 +26,48 @@ export default function Navbar() {
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
-  const handleKeyDown = (event: KeyboardEvent) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape" && isOpen) {
       setIsOpen(false);
       toggleRef.current?.focus();
     }
   };
-  const links = navItems.map(({ label, href }) => (
-    <li key={href}>
-      <Link
-        href={href}
-        className={styles.link}
-        aria-current={isActive(href) ? "page" : undefined}
-        onClick={() => setIsOpen(false)}
-      >
-        {label}
-      </Link>
-    </li>
-  ));
+
+  const renderLinks = () =>
+    navItems.map(({ label, href }) => (
+      <li key={href}>
+        <Link
+          href={href}
+          className={styles.link}
+          aria-current={isActive(href) ? "page" : undefined}
+          onClick={() => setIsOpen(false)}
+        >
+          {label}
+        </Link>
+      </li>
+    ));
+
   return (
     <header className={styles.header} onKeyDown={handleKeyDown}>
-      <nav className={styles.nav} aria-label="Main">
+      <nav className={styles.nav} aria-label="Main navigation">
         <Link
           href="/"
           className={styles.brand}
           onClick={() => setIsOpen(false)}
         >
-          {siteConfig.name}
+          <span className={styles.brandMark} aria-hidden="true" />
+          <span>{siteConfig.name}</span>
+        </Link>
+
+        <ul className={styles.desktopMenu}>{renderLinks()}</ul>
+
+        <Link
+          href="/contact"
+          className={styles.contactButton}
+          onClick={() => setIsOpen(false)}
+        >
+          Let's Talk
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
 
         <button
@@ -64,10 +79,12 @@ export default function Navbar() {
           aria-label={isOpen ? "Close menu" : "Open menu"}
           onClick={() => setIsOpen((open) => !open)}
         >
-          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          {isOpen ? (
+            <X size={21} aria-hidden="true" />
+          ) : (
+            <Menu size={21} aria-hidden="true" />
+          )}
         </button>
-
-        <ul className={styles.desktopMenu}>{links}</ul>
 
         <AnimatePresence initial={false}>
           {isOpen && (
@@ -82,7 +99,16 @@ export default function Navbar() {
                 ease: "easeOut",
               }}
             >
-              <ul>{links}</ul>
+              <ul>{renderLinks()}</ul>
+
+              <Link
+                href="/contact"
+                className={styles.mobileContact}
+                onClick={() => setIsOpen(false)}
+              >
+                Let's Talk
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
             </motion.div>
           )}
         </AnimatePresence>

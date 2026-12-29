@@ -1,82 +1,476 @@
 @use "../../styles/breakpoints" as bp;
 
+/* =========================================
+   SECTION
+========================================= */
+
 .section {
-  background: var(--color-navy);
-  color: var(--color-surface);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-border);
 }
 
 .inner {
-  max-width: var(--container-max);
+  width: 100%;
+  max-width: 82rem;
   margin-inline: auto;
-  padding: var(--space-16) var(--gutter);
+  padding: 7rem var(--gutter);
 }
 
-.wins,
-.certifications {
-  margin: 0 0 var(--space-8);
-  padding: 0;
-  list-style: none;
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
 }
+
+.eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--color-accent-strong);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+
+  span {
+    color: var(--color-accent-strong);
+  }
+}
+
+.description {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.headerIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+}
+
+/* =========================================
+   ACHIEVEMENT LAYOUT
+========================================= */
 
 .wins {
   display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+}
 
-  @include bp.up("md") {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
+/* =========================================
+   FEATURED ACHIEVEMENT
+========================================= */
+
+.featured {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 21rem;
+  padding: 2.25rem;
+  overflow: hidden;
+  border: 1px solid rgb(37 99 235 / 15%);
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 65%, #f8fafc 100%);
+  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgb(15 23 42 / 8%);
   }
 }
 
-.win {
-  padding: var(--space-8) var(--space-6);
-  border-radius: var(--radius-md);
+.featuredTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.featuredLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent-strong);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.featuredTrophy {
+  color: var(--color-accent-strong);
+}
+
+.featuredContent {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+
+  h3 {
+    margin: 0.5rem 0 0;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+}
+
+.featuredResult {
+  display: inline-block;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(37 99 235 / 10%);
+  color: var(--color-accent-strong);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.featuredSummary {
+  max-width: 28rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.featuredDecoration {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  color: rgb(37 99 235 / 6%);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* =========================================
+   OTHER ACHIEVEMENTS
+========================================= */
+
+.otherWins {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.winCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
   background: var(--color-surface);
-  color: var(--color-ink);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 
-  svg {
-    margin-bottom: var(--space-4);
-    color: var(--color-accent);
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgb(37 99 235 / 35%);
+    box-shadow: 0 10px 25px rgb(15 23 42 / 5%);
+  }
+
+  h3 {
+    margin: 0.4rem 0;
+    color: var(--color-ink);
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.4;
   }
 }
 
-.event {
-  margin-bottom: var(--space-2);
+.cardIcon,
+.certificationIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.8rem;
+  background: rgb(37 99 235 / 9%);
+  color: var(--color-accent-strong);
 }
 
-.result {
-  margin-bottom: var(--space-2);
+.cardLabel {
+  color: var(--color-accent-strong);
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.cardResult {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
-.summary {
-  margin: 0;
-  opacity: 0.85;
+.cardSummary {
+  margin: 0.6rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CERTIFICATIONS
+========================================= */
+
+.certificationSection {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.subHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  > svg {
+    color: var(--color-accent-strong);
+  }
+
+  .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+}
+
+.certifications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .certification {
   display: flex;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
-  border-block: 1px solid rgb(255 255 255 / 20%);
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
 
-  svg {
-    flex-shrink: 0;
+  &:hover {
+    border-color: rgb(37 99 235 / 35%);
+    transform: translateY(-3px);
   }
 }
 
-.certificate {
-  margin-bottom: var(--space-1);
-  font-size: var(--text-lg);
+.certificationContent {
+  min-width: 0;
+  flex: 1;
+
+  h4 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 750;
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: var(--color-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.65;
+  }
 }
 
-// The navy band needs a light button and focus ring.
+.certificationArrow {
+  flex-shrink: 0;
+  color: var(--color-ink-muted);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+
+  p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.85rem;
+  }
+}
+
 .button {
-  border-color: var(--color-surface);
-  color: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid var(--color-accent-strong);
+  border-radius: 0.65rem;
+  background: var(--color-accent-strong);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+
+  &:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(37 99 235 / 18%);
+  }
 
   &:focus-visible {
-    outline-color: var(--color-surface);
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@include bp.up("md") {
+  .inner {
+    padding-block: 7rem;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 48rem) {
+  .inner {
+    padding-block: 4.5rem;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .headerIcon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .wins {
+    grid-template-columns: 1fr;
+  }
+
+  .featured {
+    min-height: 18rem;
+    padding: 1.5rem;
+  }
+
+  .otherWins {
+    gap: 0.85rem;
+  }
+
+  .certifications {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 30rem) {
+  .headerIcon {
+    display: none;
+  }
+
+  .heading {
+    font-size: 2.2rem;
+  }
+
+  .featured {
+    min-height: 17rem;
+  }
+
+  .winCard {
+    padding: 1.1rem;
+  }
+
+  .certification {
+    padding: 1rem;
+  }
+
+  .footer .button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .featured,
+  .winCard,
+  .certification,
+  .button {
+    transition: none;
   }
 }

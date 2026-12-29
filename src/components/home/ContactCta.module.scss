@@ -1,26 +1,105 @@
 @use "../../styles/breakpoints" as bp;
 
-.section {
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: var(--space-16) var(--gutter);
-  text-align: center;
+/* =========================================
+   CONTACT CTA
+========================================= */
 
-  @include bp.up("lg") {
-    padding-block: var(--space-24);
-  }
+.section {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding: 3rem var(--gutter) 6rem;
+  text-align: center;
+  border-top: 1px solid rgb(15 23 42 / 12%);
 }
+
+/* DESCRIPTION */
 
 .text {
-  margin-inline: auto;
+  max-width: 48rem;
+  margin: 1.25rem auto 0;
   color: var(--color-ink-muted);
-  font-size: var(--text-lg);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  line-height: 1.8;
 }
+
+/* BUTTONS */
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-8);
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+
+  :global(.button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0.8rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-accent-strong);
+      color: var(--color-accent-strong);
+    }
+  }
+
+  :global(.button-primary) {
+    border-color: var(--color-obsidian);
+    background: var(--color-obsidian);
+    color: #fff;
+
+    &:hover {
+      border-color: var(--color-accent-strong);
+      background: var(--color-accent-strong);
+      color: #fff;
+    }
+  }
+}
+
+/* TABLET */
+
+@include bp.up("md") {
+  .section {
+    padding-block: 3.5rem 7rem;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 39.99rem) {
+  .section {
+    padding-block: 4.5rem 5rem;
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .text {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+  }
 }

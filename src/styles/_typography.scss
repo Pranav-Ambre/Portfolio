@@ -1,44 +1,78 @@
 body {
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-weight: 400;
 }
 
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   margin: 0 0 var(--space-4);
+  color: var(--color-obsidian);
   font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-3xl);
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
 }
 
 h2 {
-  font-size: var(--text-2xl);
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
 }
 
 h3 {
-  font-size: var(--text-xl);
+  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
 }
 
 h4 {
-  font-size: var(--text-lg);
+  font-size: 1.125rem;
+}
+
+h5 {
+  font-size: 1rem;
+}
+
+h6 {
+  font-size: 0.9rem;
 }
 
 p {
   max-width: 65ch;
   margin: 0 0 var(--space-4);
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
   text-wrap: pretty;
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition: color 180ms ease;
+
+  &:hover {
+    color: var(--color-obsidian);
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+strong {
+  color: var(--color-obsidian);
+  font-weight: 700;
+}
+
+small {
+  font-size: 0.8rem;
 }

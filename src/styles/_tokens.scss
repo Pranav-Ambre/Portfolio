@@ -3,29 +3,39 @@
 :root {
   color-scheme: light;
 
-  // Colors
-  --color-paper: #f7f8f9;
+  // Midnight Blue & Electric Blue
+  --color-paper: #f8fafc;
   --color-surface: #ffffff;
-  --color-backdrop: #cbcbcb;
-  --color-ink: #141a2e;
-  --color-ink-muted: #4a5268;
-  --color-navy: #232c52;
-  --color-accent: #5565a8;
-  --color-border: #dde0e6;
+  --color-backdrop: #e2e8f0;
 
-  // Font families
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+
+  --color-navy: #0f172a;
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-soft: #dbeafe;
+
+  --color-border: #e2e8f0;
+  --color-surface-muted: #f1f5f9;
+
+  --color-obsidian: #0f172a;
+  --color-graphite: #1e293b;
+  --color-text-on-accent: #ffffff;
+  --color-focus-ring: #2563eb;
+
+  // Typography
   --font-heading: var(--font-bricolage), system-ui, sans-serif;
   --font-body: var(--font-instrument), system-ui, sans-serif;
 
-  // Type scale (fluid for large sizes)
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --text-sm: 0.8rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --text-3xl: clamp(2rem, 1.6rem + 2vw, 3rem);
 
-  // Spacing (4px base)
+  // Spacing
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -36,12 +46,20 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  // Layout and shape
+  // Layout
   --container-max: 75rem;
   --gutter: var(--space-4);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --shadow-sm: 0 1px 3px rgb(20 26 46 / 8%);
+
+  // Radius
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  // Shadows
+  --shadow-sm: 0 2px 8px rgb(15 23 42 / 5%);
+  --shadow-md: 0 8px 24px rgb(15 23 42 / 7%);
+  --shadow-lg: 0 16px 40px rgb(15 23 42 / 9%);
 
   @include bp.up("md") {
     --gutter: var(--space-8);

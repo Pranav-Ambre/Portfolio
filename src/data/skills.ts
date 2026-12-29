@@ -6,31 +6,30 @@ export interface SkillGroup {
 export const skillGroups: readonly SkillGroup[] = [
   {
     category: "Languages",
-    skills: ["Java", "JavaScript", "SQL", "Python (basic)"],
+    skills: ["Java", "JavaScript", "Python", "SQL"],
   },
   {
-    category: "Web",
-    skills: [
-      "HTML",
-      "CSS",
-      "Tailwind CSS",
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-    ],
+    category: "CS Fundamentals",
+    skills: ["DSA (Java)", "DBMS", "Operating Systems", "Computer Networks"],
   },
-  { category: "Databases", skills: ["MySQL", "MongoDB"] },
   {
-    category: "AI",
+    category: "AI & Data Analysis",
     skills: ["Gemini API", "OpenAI API", "Groq API", "Prompt Engineering"],
+  },
+  {
+    category: "Mobile & Web",
+    skills: ["HTML", "CSS", "React.js", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    skills: ["Node.js", "Express.js", "REST APIs"],
+  },
+  {
+    category: "Databases",
+    skills: ["MySQL", "MongoDB"],
   },
   {
     category: "Tools",
     skills: ["Git", "GitHub", "Postman", "Vercel", "Render"],
-  },
-  {
-    category: "CS fundamentals",
-    skills: ["DSA (Java)", "DBMS", "Operating Systems", "Computer Networks"],
   },
 ];

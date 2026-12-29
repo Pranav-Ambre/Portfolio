@@ -2,18 +2,34 @@ import Hero from "@/components/home/Hero";
 import AboutPreview from "@/components/home/AboutPreview";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import SkillsOverview from "@/components/home/SkillsOverview";
-import AchievementHighlights from "@/components/home/AchievementHighlights";
 import ContactCta from "@/components/home/ContactCta";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function HomePage() {
   return (
-    <main data-layout="full">
+    <main id="top" data-layout="full">
+      {/* HERO */}
       <Hero />
-      <AboutPreview />
-      <FeaturedProjects />
-      <SkillsOverview />
-      <AchievementHighlights />
-      <ContactCta />
+
+      {/* ABOUT */}
+      <ScrollReveal>
+        <AboutPreview />
+      </ScrollReveal>
+
+      {/* PROJECTS */}
+      <ScrollReveal>
+        <FeaturedProjects />
+      </ScrollReveal>
+
+      {/* SKILLS */}
+      <ScrollReveal>
+        <SkillsOverview />
+      </ScrollReveal>
+
+      {/* CONTACT */}
+      <ScrollReveal>
+        <ContactCta />
+      </ScrollReveal>
     </main>
   );
 }

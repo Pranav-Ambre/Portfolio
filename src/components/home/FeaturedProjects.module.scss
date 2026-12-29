@@ -1,178 +1,478 @@
 @use "../../styles/breakpoints" as bp;
 
+/* =========================================
+   SECTION
+========================================= */
+
 .section {
+  position: relative;
+  width: 100%;
   overflow: hidden;
-  padding: var(--space-16) var(--gutter);
+  padding: 7rem var(--gutter) 5rem;
   background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
+
+.container {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-4);
-  max-width: calc(var(--container-max) - 2 * var(--gutter));
-  margin: 0 auto var(--space-12);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.kicker {
-  margin-bottom: var(--space-2);
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
-  letter-spacing: 0.12em;
+.headingGroup {
+  max-width: 42rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--color-accent-strong);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .title {
   margin: 0;
-}
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
 
-// All cards share one grid cell and are moved apart with transforms.
-.stage {
-  display: grid;
-  justify-content: center;
-  grid-template-columns: minmax(0, 32rem);
-  perspective: 80rem;
-}
-
-.card {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  z-index: calc(10 - var(--distance));
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
-  opacity: calc(1 - var(--distance) * 0.55);
-  transform: translateX(calc(var(--offset) * 62%)) scale(calc(1 - var(--distance) * 0.12))
-    rotateY(calc(var(--offset) * -18deg));
-  transition:
-    transform 0.5s ease,
-    opacity 0.5s ease;
-
-  &[data-active="true"] {
-    border-color: var(--color-ink);
-    box-shadow: 0 1.5rem 3rem rgb(20 26 46 / 14%);
+  span {
+    color: var(--color-accent);
   }
 }
 
+.subtitle {
+  max-width: 34rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.exploreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================
+   PROJECT CAROUSEL STAGE
+========================================= */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 28rem);
+  justify-content: center;
+  width: 100%;
+  min-height: 34rem;
+  padding-block: 1rem;
+  perspective: 100rem;
+  touch-action: pan-y;
+}
+
+/* =========================================
+   PROJECT CARD
+========================================= */
+
+.card {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 29rem;
+  overflow: hidden;
+  z-index: calc(10 - var(--distance));
+
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
+  background: var(--color-surface);
+
+  opacity: 0.35;
+
+  transform: translateX(calc(var(--offset) * 82%))
+    scale(calc(1 - var(--distance) * 0.08)) rotateY(calc(var(--offset) * -7deg));
+
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 500ms ease,
+    box-shadow 300ms ease;
+
+  &[data-active="true"] {
+    opacity: 1;
+    border-color: var(--color-ink);
+    box-shadow: 0 1.5rem 3rem rgb(15 23 42 / 13%);
+  }
+}
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
 .media {
   position: relative;
-  aspect-ratio: 2 / 1;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--color-backdrop);
 
   img {
     object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .card[data-active="true"] & img {
+    transform: scale(1.02);
   }
 }
 
 .count {
   position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--text-sm);
-  font-weight: 700;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 3.2rem;
+  min-height: 1.9rem;
+  padding: 0.35rem 0.65rem;
+
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.5rem;
+  background: rgb(15 23 42 / 82%);
+  color: #fff;
+
+  font-size: 0.68rem;
+  font-weight: 750;
+
+  backdrop-filter: blur(8px);
 }
+
+.imageLabel {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--radius-pill);
+  background: rgb(15 23 42 / 75%);
+  color: #fff;
+
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   PROJECT DETAILS
+========================================= */
 
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: var(--space-6);
+  padding: 1.25rem 1.35rem;
+}
+
+.projectTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .category {
-  margin-bottom: var(--space-2);
+  margin: 0;
   color: var(--color-ink-muted);
-  font-size: var(--text-sm);
+  font-size: 0.7rem;
+  font-weight: 550;
+}
+
+.projectNumber {
+  color: var(--color-ink-muted);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
 }
 
 .name {
-  font-size: var(--text-lg);
+  margin: 0.7rem 0 0.5rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
 }
 
 .description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
   color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.techSection {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.techLabel {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--color-ink-muted);
+  font-size: 0.58rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
 }
 
 .tech {
-  padding-block: var(--space-3);
-  border-block: 1px solid var(--color-border);
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
-}
-
-.links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: 0.4rem;
+
+  span {
+    padding: 0.32rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
+    font-size: 0.64rem;
+    font-weight: 550;
+  }
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   margin-top: auto;
+  padding-top: 1rem;
 }
 
 .note {
-  margin: var(--space-3) 0 0;
+  margin: 0.75rem 0 0;
   color: var(--color-ink-muted);
-  font-size: var(--text-sm);
+  font-size: 0.7rem;
 }
+
+/* =========================================
+   CAROUSEL CONTROLS
+========================================= */
 
 .controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-8);
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1rem;
 }
 
-.arrow,
-.tab {
-  min-height: 2.75rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: inherit;
-  cursor: pointer;
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+
+  strong {
+    color: var(--color-ink);
+  }
+}
+
+.progressTrack {
+  width: 7rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transition: width 250ms ease;
+  }
+}
+
+.navigation {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
 }
 
 .arrow {
   display: grid;
-  flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
+  width: 2.65rem;
+  height: 2.65rem;
+
+  border: 1px solid var(--color-border);
   border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
+  }
 
   &:disabled {
-    cursor: default;
+    cursor: not-allowed;
     opacity: 0.35;
   }
 }
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-}
+/* =========================================
+   TABLET
+========================================= */
 
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-
-  &[aria-pressed="true"] {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-surface);
+@include bp.up("md") {
+  .section {
+    padding-block: 6rem;
   }
 
-  @include bp.up("sm") {
-    padding-inline: var(--space-4);
+  .stage {
+    min-height: 35rem;
+  }
+
+  .card {
+    min-height: 29rem;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 39.99rem) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 82vw);
+    min-height: 32rem;
+  }
+
+  .card {
+    min-height: 27rem;
+
+    transform: translateX(calc(var(--offset) * 12%))
+      scale(calc(1 - var(--distance) * 0.06));
+  }
+
+  .body {
+    padding: 1rem;
+  }
+
+  .name {
+    font-size: 1.15rem;
+  }
+
+  .controls {
+    justify-content: space-between;
+  }
+
+  .progressTrack {
+    flex: 1;
+    max-width: 5rem;
+  }
+
+  .arrow {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .media img,
+  .arrow,
+  .exploreButton,
+  .progressTrack span {
+    transition: none;
   }
 }

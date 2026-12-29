@@ -1,51 +1,216 @@
+@use "../../styles/breakpoints" as bp;
+
+/* =========================================
+   FOOTER
+========================================= */
+
 .footer {
-  background: var(--color-navy);
-  color: var(--color-surface);
+  width: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-border);
 }
 
 .inner {
-  display: grid;
-  gap: var(--space-4);
-  max-width: var(--container-max);
+  width: 100%;
+  max-width: 82rem;
   margin-inline: auto;
-  padding: var(--space-12) var(--gutter) var(--space-8);
+  padding: 4.5rem var(--gutter) 1.5rem;
+}
+
+/* =========================================
+   MAIN FOOTER — THREE COLUMNS
+========================================= */
+
+.main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.8fr;
+  gap: 4rem;
+  padding-bottom: 3.5rem;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+  max-width: 25rem;
 }
 
 .name {
-  margin: 0;
+  display: inline-block;
+  color: var(--color-ink);
   font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transition: color 180ms ease;
+
+  &:hover {
+    color: var(--color-accent-strong);
+  }
+}
+
+.description {
+  max-width: 25rem;
+  margin: 1.1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   NAVIGATION & CONNECT
+========================================= */
+
+.columnTitle {
+  margin: 0 0 1.15rem;
+  color: var(--color-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
 }
 
 .list {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .link {
-  display: inline-block;
-  padding: var(--space-2) 0;
-  color: var(--color-surface);
-  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
   text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 
   &:hover {
-    text-decoration: underline;
+    color: var(--color-accent-strong);
+    transform: translateX(3px);
   }
 
   &:focus-visible {
-    outline-color: var(--color-surface);
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 4px;
   }
+}
+
+/* =========================================
+   BOTTOM COPYRIGHT ROW
+========================================= */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .copy {
   margin: 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid rgb(255 255 255 / 20%);
-  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    color: var(--color-accent-strong);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 4px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@include bp.up("md") {
+  .main {
+    gap: 2.5rem;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 48rem) {
+  .inner {
+    padding-top: 3.5rem;
+  }
+
+  .main {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    max-width: 32rem;
+  }
+
+  .bottom {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 30rem) {
+  .main {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1rem;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .copy {
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .link,
+  .backToTop {
+    transition: none;
+  }
 }

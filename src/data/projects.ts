@@ -83,6 +83,7 @@ export const projects: readonly Project[] = [
     featured: false,
     isSample: true,
   },
+  
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
