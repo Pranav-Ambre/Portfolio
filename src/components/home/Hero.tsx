@@ -96,7 +96,7 @@ export default function Hero() {
               alt="Portrait of Pranav Ambre"
               width={1023}
               height={1280}
-              sizes="(min-width: 64rem) 32rem, (min-width: 40rem) 50vw, 85vw"
+              sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 50vw, 85vw"
               preload
             />
           </div>
