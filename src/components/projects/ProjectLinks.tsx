@@ -1,53 +1,35 @@
-import { ArrowUpRight, Code, ExternalLink } from "lucide-react";
-import Link from "next/link";
-import { caseStudies } from "@/data/caseStudies";
+import { Code, ExternalLink } from "lucide-react";
 import type { Project } from "@/data/projects";
 import styles from "./ProjectLinks.module.scss";
 
 interface ProjectLinksProps {
   project: Project;
-  showCaseStudy?: boolean;
 }
 
-export default function ProjectLinks({
-  project,
-  showCaseStudy = true,
-}: ProjectLinksProps) {
-  const { slug, liveUrl, repoUrl } = project;
-
-  const hasCaseStudy =
-    showCaseStudy && caseStudies.some((study) => study.slug === slug);
-
+export default function ProjectLinks({ project }: ProjectLinksProps) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.links}>
-        {hasCaseStudy && (
-          <Link href={`/projects/${slug}`} className={styles.primaryLink}>
-            Case study
-            <ArrowUpRight size={15} />
-          </Link>
-        )}
-
-        {liveUrl && (
+        {project.liveUrl && (
           <a
-            href={liveUrl}
+            href={project.liveUrl}
             className={styles.link}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Live demo
+            Live Demo
             <ExternalLink size={14} />
           </a>
         )}
 
-        {repoUrl && (
+        {project.repoUrl && (
           <a
-            href={repoUrl}
+            href={project.repoUrl}
             className={styles.link}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Code
+            GitHub
             <Code size={14} />
           </a>
         )}

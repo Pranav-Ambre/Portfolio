@@ -174,13 +174,15 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  flex-shrink: 0;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--color-accent);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 180ms ease;
 
@@ -188,12 +190,8 @@
     transition: transform 180ms ease;
   }
 
-  &:hover {
-    color: var(--color-accent-strong);
-
-    span {
-      transform: translate(3px, -3px);
-    }
+  &:hover span {
+    transform: translate(3px, -3px);
   }
 
   &:focus-visible {

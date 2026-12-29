@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -20,16 +19,13 @@ type ActiveFilter = ProjectFilter | "All";
 const filters: readonly ActiveFilter[] = ["All", ...projectFilters];
 
 export default function ProjectGallery() {
-  const [activeFilter, setActiveFilter] =
-    useState<ActiveFilter>("All");
+  const [activeFilter, setActiveFilter] = useState<ActiveFilter>("All");
 
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const visibleProjects = projects.filter(
     (project) =>
-      activeFilter === "All" ||
-      project.filters.includes(activeFilter),
+      activeFilter === "All" || project.filters.includes(activeFilter),
   );
 
   return (
@@ -76,15 +72,11 @@ export default function ProjectGallery() {
               </div>
 
               <div className={styles.cardBody}>
-                <span className={styles.category}>
-                  {project.category}
-                </span>
+                <span className={styles.category}>{project.category}</span>
 
                 <h2 className={styles.title}>{project.title}</h2>
 
-                <p className={styles.description}>
-                  {project.description}
-                </p>
+                <p className={styles.description}>{project.description}</p>
 
                 <div className={styles.technologyList}>
                   {project.tech.slice(0, 4).map((technology) => (

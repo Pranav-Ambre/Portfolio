@@ -2,11 +2,10 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { X,  ExternalLink, CheckCircle2 } from "lucide-react";
+import { X, ExternalLink, CheckCircle2 } from "lucide-react";
 
 import type { Project } from "@/data/projects";
 import { caseStudies } from "@/data/caseStudies";
-
 import styles from "./ProjectDetailsModal.module.scss";
 import { FaGithub } from "react-icons/fa";
 
@@ -23,17 +22,17 @@ export default function ProjectDetailsModal({
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
+      if (event.key === "Escape") onClose();
     };
+
+    const previousOverflow = document.body.style.overflow;
 
     document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
 
@@ -41,9 +40,7 @@ export default function ProjectDetailsModal({
     <div
       className={styles.overlay}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       <section
@@ -62,16 +59,19 @@ export default function ProjectDetailsModal({
         </button>
 
         <div className={styles.content}>
+          {/* Project image preview */}
           <div className={styles.imageWrapper}>
             <Image
               src={project.image}
-              alt={`${project.title} preview`}
-              width={1600}
-              height={1000}
+              alt={`${project.title} project preview`}
+              fill
+              sizes="(max-width: 650px) 100vw, 40vw"
               className={styles.image}
+              priority
             />
           </div>
 
+          {/* Project details */}
           <div className={styles.details}>
             <span className={styles.category}>{project.category}</span>
 
