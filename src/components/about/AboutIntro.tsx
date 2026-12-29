@@ -1,20 +1,58 @@
-import styles from "./About.module.scss";
+
+import styles from "./AboutIntro.module.scss";
 
 export default function AboutIntro() {
   return (
-    <header className={styles.intro}>
-      <h1>About me</h1>
-      <p className={styles.lead}>
-        I’m Pranav Ambre, an Information Technology student in Pune. I build
-        full-stack web applications, and I’m interested in using AI to solve
-        practical, everyday problems.
-      </p>
-      {/* Sample career goal: replace with your own, then remove the note. */}
-      <p>
-        I’m looking for a software developer role where I can build full-stack
-        products and grow as an engineer.
-      </p>
-      <p className={styles.note}>Sample career goal, to be replaced.</p>
-    </header>
+    <section
+      className={styles.intro}
+      aria-labelledby="about-heading"
+    >
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <span className={styles.eyebrow}>ABOUT ME</span>
+
+          <h1 id="about-heading">
+            A developer focused on building
+            <span> meaningful digital experiences.</span>
+          </h1>
+        </div>
+
+        <div className={styles.content}>
+          <div className={styles.mainText}>
+            <p>
+              I'm Pranav Ambre, an Information Technology student
+              and developer based in Pune, India. I enjoy building
+              full-stack web applications and exploring how
+              artificial intelligence can solve practical problems.
+            </p>
+
+            <p>
+              My approach to development is centred around
+              continuous learning, problem-solving, and turning
+              ideas into useful, reliable products. I enjoy
+              experimenting with technologies and working on
+              projects that challenge me to grow as an engineer.
+            </p>
+          </div>
+
+          <aside className={styles.profile}>
+            <div className={styles.profileItem}>
+              <span>LOCATION</span>
+              <strong>Pune, India</strong>
+            </div>
+
+            <div className={styles.profileItem}>
+              <span>EDUCATION</span>
+              <strong>B.E. Information Technology</strong>
+            </div>
+
+            <div className={styles.profileItem}>
+              <span>INTERESTS</span>
+              <strong>Full Stack Development & AI</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   );
 }
