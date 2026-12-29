@@ -82,6 +82,7 @@ export const projects: readonly Project[] = [
     filters: ["Java"],
     featured: false,
     isSample: true,
+    
   },
   
 ];

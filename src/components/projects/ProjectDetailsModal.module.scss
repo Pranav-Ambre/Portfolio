@@ -1,0 +1,255 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(15 23 42 / 55%);
+  backdrop-filter: blur(6px);
+  animation: overlayIn 220ms ease both;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 760px);
+  max-height: min(85vh, 850px);
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 24px 80px rgb(15 23 42 / 22%);
+  animation: modalIn 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: 180ms ease;
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: white;
+    transform: rotate(90deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.imageWrapper {
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+}
+
+.details {
+  padding: 2.5rem 2rem;
+}
+
+.category {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0.75rem 0;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.section {
+  margin-top: 1.75rem;
+
+  h3 {
+    margin: 0 0 0.8rem;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  span {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface-muted);
+    color: var(--color-ink-muted);
+    font-size: 0.72rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 180ms ease;
+  }
+}
+
+.primaryAction {
+  background: var(--color-accent);
+  border-color: var(--color-accent) !important;
+  color: white;
+
+  &:hover {
+    background: var(--color-accent-strong);
+  }
+}
+
+.secondaryAction {
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-accent) !important;
+    color: var(--color-accent);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 650px) {
+  .overlay {
+    padding: 0.75rem;
+  }
+
+  .modal {
+    max-height: 92vh;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .image {
+    min-height: 0;
+    max-height: 220px;
+  }
+
+  .details {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--color-ink-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+      color: var(--color-accent);
+    }
+  }
+}
+
+.section {
+  margin-top: 1.75rem;
+
+  h3 {
+    margin: 0 0 0.8rem;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  > p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+}

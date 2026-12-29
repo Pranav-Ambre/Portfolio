@@ -7,24 +7,24 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .filters {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .filter {
-  padding: 0.55rem 1rem;
+  padding: 0.48rem 0.9rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  border-radius: 999px;
+  background: transparent;
   color: var(--color-ink-muted);
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
   transition: 180ms ease;
@@ -41,9 +41,9 @@
 }
 
 .activeFilter {
-  border-color: var(--color-navy);
-  background: var(--color-navy);
-  color: #ffffff;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
 }
 
 .count {
@@ -51,14 +51,14 @@
   color: var(--color-ink-muted);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 2rem 1.4rem;
+  gap: 1.5rem;
 }
 
 .card {
@@ -67,17 +67,17 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   background: var(--color-surface);
   transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    transform 200ms ease;
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: #cbd5e1;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 12px 28px rgb(15 23 42 / 7%);
   }
 }
 
@@ -85,8 +85,8 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--color-border);
   background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .image {
@@ -94,10 +94,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 350ms ease;
+  transition: transform 450ms ease;
 
   .card:hover & {
-    transform: scale(1.025);
+    transform: scale(1.035);
   }
 }
 
@@ -105,61 +105,97 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1.15rem;
+  padding: 1.2rem;
 }
 
 .category {
   color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .title {
-  margin: 0.55rem 0;
+  margin: 0.65rem 0 0.5rem;
   color: var(--color-ink);
   font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.18rem;
+  font-weight: 650;
   line-height: 1.4;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 .description {
   margin: 0;
   color: var(--color-ink-muted);
-  font-size: 0.85rem;
-  line-height: 1.7;
+  font-size: 0.84rem;
+  line-height: 1.75;
 }
 
 .technologyList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
   margin-top: 1rem;
 
   span {
     color: var(--color-ink-muted);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     line-height: 1.5;
-  }
-
-  span:not(:last-child)::after {
-    content: " ·";
-    margin-left: 0.35rem;
   }
 }
 
 .cardFooter {
   margin-top: auto;
   padding-top: 1rem;
-  margin-top: 1.15rem;
   border-top: 1px solid var(--color-border);
+  margin-top: 1.15rem;
 }
 
 .empty {
   padding: 3rem 1rem;
   color: var(--color-ink-muted);
   text-align: center;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 180ms ease;
+
+  span {
+    transition: transform 180ms ease;
+  }
+
+  &:hover span {
+    transform: translate(3px, -3px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 4px;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -177,6 +213,10 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  .cardBody {
+    padding: 1rem;
   }
 }
 
