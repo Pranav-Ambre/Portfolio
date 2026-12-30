@@ -72,10 +72,6 @@ export default function Hero() {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
 
-              <Link href="/contact" className={styles.secondaryButton}>
-                Let&apos;s connect
-              </Link>
-
               <a
                 href="/Pranav-Ambre-Resume.pdf"
                 download="Pranav-Ambre-Resume.pdf"

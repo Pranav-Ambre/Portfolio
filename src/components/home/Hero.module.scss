@@ -50,11 +50,12 @@
   width: min(100% - 2 * var(--gutter), 82rem);
   min-height: inherit;
   margin-inline: auto;
-  padding-top: 4rem;
+  padding-top: 0;
   padding-bottom: 3rem;
 
   @include bp.up("md") {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 0;
     gap: 2rem;
   }
 
@@ -64,7 +65,7 @@
       minmax(0, 1.15fr)
       minmax(0, 0.9fr);
     gap: clamp(1.5rem, 3vw, 3.5rem);
-    padding-top: 3rem;
+    padding-top: 0;
     padding-bottom: 4rem;
   }
 }
@@ -91,7 +92,7 @@
 }
 
 .introContent {
-  margin-top: 3rem;
+  margin-top: 1rem;
 }
 
 .greeting {
@@ -342,7 +343,7 @@
 }
 
 .approachContent {
-  margin-top: 3rem;
+  margin-top: 1rem;
 
   h2 {
     margin: 0;
@@ -408,7 +409,7 @@
 
   .introContent,
   .approachContent {
-    margin-top: 2rem;
+    margin-top: 1rem;
   }
 
   .approachContent h2 {
@@ -448,7 +449,7 @@
   }
 
   .introContent {
-    margin-top: 2rem;
+    margin-top: 1rem;
   }
 
   .name {
