@@ -110,17 +110,13 @@
   flex-shrink: 0;
   min-height: 2.65rem;
   padding: 0.65rem 1.1rem;
-
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-
   background: var(--color-surface);
   color: var(--color-ink-muted);
-
   font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
-
   cursor: pointer;
 
   transition:
@@ -160,7 +156,9 @@
   padding: 0.75rem 0 1.25rem;
 }
 
-/* ALL CATEGORY — MARQUEE */
+/* =========================================
+   ALL CATEGORY — ANIMATED MARQUEE
+========================================= */
 
 .animated {
   display: flex;
@@ -186,6 +184,7 @@
   .track {
     display: flex;
     width: max-content;
+    flex-shrink: 0;
     animation: marqueeScroll var(--marquee-duration) linear infinite;
 
     &:hover {
@@ -202,7 +201,9 @@
   }
 }
 
-/* CATEGORY FILTER — STATIC CARDS */
+/* =========================================
+   CATEGORY FILTER — STATIC GRID
+========================================= */
 
 .static {
   overflow: visible;
@@ -213,9 +214,8 @@
   }
 
   .group {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
     align-items: stretch;
     width: 100%;
     gap: 1rem;
@@ -233,15 +233,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   width: 180px;
+  min-width: 0;
   min-height: 9rem;
   padding: 1.2rem 1rem;
-
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 
@@ -282,9 +280,17 @@
   }
 }
 
+/* Static category cards should fill their grid cells. */
+.static .skillCard {
+  width: 100%;
+  min-width: 0;
+  flex: initial;
+}
+
 .logoWrapper {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 3.5rem;
   height: 3.5rem;
   margin-bottom: 0.8rem;
@@ -319,6 +325,7 @@
   font-weight: 650;
   line-height: 1.4;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* =========================================
@@ -345,7 +352,6 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-
   width: 100%;
   margin-top: 1.5rem;
   padding-top: 1.4rem;
@@ -356,7 +362,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-
   color: var(--color-ink-muted);
   font-size: 0.63rem;
   font-weight: 700;
@@ -366,6 +371,7 @@
 .statusDot {
   width: 0.48rem;
   height: 0.48rem;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-soft);
@@ -376,7 +382,6 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 2.5rem;
-
   color: var(--color-ink);
   font-size: 0.78rem;
   font-weight: 650;
@@ -406,10 +411,8 @@
     padding: 7rem 0 4rem;
   }
 
-  .skillCard {
-    flex-basis: 180px;
-    width: 180px;
-    min-height: 9rem;
+  .static .group {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
 
@@ -420,6 +423,15 @@
 @media (max-width: 39.99rem) {
   .section {
     padding-block: 4.5rem;
+  }
+
+  .title {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
 
   .filters {
@@ -444,14 +456,28 @@
     margin-top: 1.5rem;
   }
 
-  .animated .group,
+  /* Keep marquee cards at a fixed width. */
+  .animated {
+    .group {
+      gap: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .skillCard {
+      flex: 0 0 150px;
+      width: 150px;
+      min-height: 7.5rem;
+      padding: 0.8rem;
+    }
+  }
+
+  /* Two-column grid for static category cards. */
   .static .group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
   }
 
-  .skillCard {
-    flex-basis: calc(50% - 0.375rem);
-    width: calc(50% - 0.375rem);
+  .static .skillCard {
     min-height: 7.5rem;
     padding: 0.8rem;
   }
@@ -474,6 +500,20 @@
   .footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL SCREENS
+========================================= */
+
+@media (max-width: 22.5rem) {
+  .static .group {
+    grid-template-columns: 1fr;
+  }
+
+  .static .skillCard {
+    min-height: 7rem;
   }
 }
 
