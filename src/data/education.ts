@@ -21,6 +21,6 @@ export const education: readonly Education[] = [
     period: "2022 – 2025",
     score: "90.19%",
     description:
-      "Built a strong foundation in programming, databases, and web development. Developed an Automatic Question Paper Generation System as my diploma project and explored practical software development through academic projects and technical competitions.",
+      "Built a strong foundation in programming, databases, and web development. Developed an Automatic Vehicle Speed Control Using Road Sign Board & Automatic Question Paper Generation System as my diploma project and explored practical software development through academic projects and technical competitions.",
   },
 ];

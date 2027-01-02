@@ -1,4 +1,4 @@
-export const projectFilters = ["AI", "Real-time", "Java"] as const;
+export const projectFilters = ["AI", "Real-time", "Fullstack"] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
 
 export interface Project {
@@ -25,7 +25,7 @@ export const projects: readonly Project[] = [
     shortTitle: "Barber Queue",
     category: "Full Stack / Real-time",
     description:
-      "Appointment booking and real-time queue tracking, with role-based dashboards, UPI payment verification and AI-powered complaint handling.",
+      "A full-stack platform for discovering barber shops, booking appointments, tracking live queues, and managing shop operations through dedicated dashboards. Includes UPI payment verification, email notifications, and AI-assisted complaint handling.",
     tech: [
       "React.js",
       "Vite",
@@ -33,25 +33,27 @@ export const projects: readonly Project[] = [
       "Node.js",
       "Express.js",
       "MySQL",
-      "JWT",
-      "SSE",
+      "JWT Authentication",
+      "Server-Sent Events",
       "Cloudinary",
-      "Groq AI API",
+      "Brevo Email API",
+      "Groq AI",
     ],
-    image: "/images/projects/barber-queue.svg",
-    repoUrl: "https://github.com/Pranav-Ambre",
-    liveUrl: "https://example.com",
-    filters: ["AI", "Real-time"],
+    image: "/images/projects/Barber Queue Management Dashboard.png",
+    repoUrl: "https://github.com/Pranav-Ambre/Barber-Queue-Management-System",
+    liveUrl: "https://barber-queue-management-system-fron.vercel.app/",
+    filters: ["AI", "Real-time", "Fullstack"],
     featured: true,
-    isSample: true,
+    isSample: false,
   },
+
   {
     slug: "sigmagpt",
-    title: "SigmaGPT",
+    title: "SigmaGPT – AI-Powered Chat Application",
     shortTitle: "SigmaGPT",
     category: "Full Stack / AI",
     description:
-      "An AI chat application built on the Google Gemini API, with secure authentication and saved, user-specific conversation history.",
+      "A full-stack AI conversational platform powered by Google Gemini API, featuring secure JWT authentication, refresh token rotation, CSRF protection, persistent user-specific chat history, and centralized error handling for a reliable user experience.",
     tech: [
       "React.js",
       "Vite",
@@ -62,29 +64,68 @@ export const projects: readonly Project[] = [
       "Google Gemini API",
       "JWT",
       "Passport.js",
+      "REST API",
+      "Vercel",
+      "Render",
     ],
-    image: "/images/projects/sigmagpt.svg",
-    repoUrl: "https://github.com/Pranav-Ambre",
-    liveUrl: "https://example.com",
-    filters: ["AI"],
+    image: "/images/projects/sigmaGPT.png",
+    repoUrl: "https://github.com/Pranav-Ambre/SigmaGPT",
+    liveUrl: "https://sigmagpt-frontend-orpin.vercel.app/",
+    filters: ["AI", "Fullstack"],
     featured: true,
-    isSample: true,
+    isSample: false,
   },
   {
-    slug: "question-paper-generator",
-    title: "Automatic Question Paper Generation System",
-    shortTitle: "Question Paper Generator",
-    category: "Java / Internship",
+    slug: "placement-hub",
+    title: "ProofHire – AI-Powered Placement Hub",
+    shortTitle: "ProofHire",
+    category: "Full Stack / AI",
+
     description:
-      "Developed in Java during my internship at Innovatus Technologies.",
-    tech: ["Java"],
-    image: "/images/projects/question-paper.svg",
-    filters: ["Java"],
+      "An AI-assisted placement platform that connects students with relevant job opportunities through evidence-backed skill matching. Features include intelligent job-skill extraction, explainable candidate ranking, ATS-friendly resume generation, duplicate job detection, and application tracking.",
+
+    tech: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "PostgreSQL",
+      "Supabase Auth",
+      "Row Level Security (RLS)",
+      "GitHub API",
+      "LLM Integration",
+      "Vercel",
+    ],
+
+    image:
+      "/images/projects/ProofHire_ Smarter Placements, Brighter Futures.png",
+
+    repoUrl:
+      "https://github.com/Pranav-Ambre/Codeholics-KK26-2919--Placement-Hub",
+
+    liveUrl: "https://codeholics-kk-26-2919-placement-hub.vercel.app/",
+
+    filters: ["AI", "Fullstack"],
+
+    featured: true,
+    isSample: false,
+  },
+
+  {
+    slug: "automatic-vehicle-speed-control",
+    title: "Automatic Vehicle Speed Control Using Road Sign Detection",
+    shortTitle: "Smart Vehicle Speed Control",
+    category: "AI/ML / Computer Vision / Hardware",
+    description:
+      "Developed an AI-powered vehicle speed control system that detects and recognizes road speed-limit signs using image recognition and automatically adjusts vehicle speed. This project secured a State-Level Project Competition Winner position, demonstrating an innovative application of AI/ML for intelligent transportation and road safety.",
+    tech: ["Python", "MobileNetV2", "Computer Vision", "Road Sign Recognition"],
+    image: "/images/projects/Automatic-Vehicle-Speed-Control.png",
+    filters: ["AI"],
     featured: false,
     isSample: true,
-    
   },
-  
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);

@@ -14,7 +14,7 @@ export default function ProjectsPage() {
       <header className={styles.header}>
         <span className={styles.eyebrow}>PROJECT ARCHIVE</span>
 
-        <h1>Projects &amp; Case Studies</h1>
+        <h1>Projects</h1>
 
         <p className={styles.description}>
           Software applications, independent projects, and technical experiments

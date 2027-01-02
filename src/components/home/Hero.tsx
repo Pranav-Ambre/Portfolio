@@ -88,7 +88,7 @@ export default function Hero() {
         <div className={styles.visual}>
           <div className={styles.portrait}>
             <Image
-              src="/images/pranav.webp"
+              src="/images/pranav.png"
               alt="Portrait of Pranav Ambre"
               width={1023}
               height={1280}
@@ -98,7 +98,7 @@ export default function Hero() {
           </div>
 
           <span className={styles.portraitCaption}>
-            DEVELOPER <span>/</span> CREATOR
+            SOFTWARE DEVELOPER
           </span>
         </div>
 

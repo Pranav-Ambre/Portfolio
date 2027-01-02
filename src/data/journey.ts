@@ -15,8 +15,8 @@ export const journey: readonly Milestone[] = [
     sampleNote: "Sample story, to be replaced.",
   },
   {
-    when: "20XX",
-    title: "Full Stack Development Internship",
+    when: "2024",
+    title: "1st Full Stack Development Internship",
     description:
       "Worked with Core Python and Java, and built an Automatic Question Paper Generation System.",
     sampleNote: "Sample date and position, to be replaced.",
@@ -28,8 +28,8 @@ export const journey: readonly Milestone[] = [
       "Continuing my degree at JSPM’s Jayawantrao Sawant College of Engineering, Pune.",
   },
   {
-    when: "2026",
-    title: "Smart India Hackathon internal winner",
-    description: "Selected to represent the college at the national level.",
+    when: "2027",
+    title: "2nd Full Stack Development Internship",
+    description: "......",
   },
 ];

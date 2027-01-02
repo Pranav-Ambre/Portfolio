@@ -13,7 +13,7 @@ const highlights = [
     icon: Code2,
     value: "10+",
     label: "Hackathons Participated",
-    className: "cardOne",
+    className: "cardFour",
   },
   {
     icon: Trophy,
@@ -23,15 +23,15 @@ const highlights = [
   },
   {
     icon: Medal,
-    value: "3rd",
+    value: "Winner",
     label: "State-Level Project Competition",
     className: "cardThree",
   },
   {
-    icon: GraduationCap,
-    value: "90.19%",
-    label: "Diploma in IT",
-    className: "cardFour",
+    icon: Code2,
+    value: "150+",
+    label: "LeetCode",
+    className: "cardOne",
   },
 ];
 
@@ -53,11 +53,11 @@ export default function AboutPreview() {
           </p>
 
           <p className={styles.paragraph}>
-            I work with technologies like React, Node.js and Java, and enjoy
-            developing full-stack applications with meaningful features. From
-            participating in hackathons to building AI-powered projects, I
-            constantly look for opportunities to turn ideas into working
-            products.
+            I work with technologies like JavaScript, React, Node.js, Express.js,
+            REST APIs and enjoy developing full-stack applications with
+            meaningful features. From participating in hackathons to building
+            AI-powered projects, I constantly look for opportunities to turn
+            ideas into working products.
           </p>
 
           <div className={styles.bottom}>

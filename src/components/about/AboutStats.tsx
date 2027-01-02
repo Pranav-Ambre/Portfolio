@@ -2,10 +2,10 @@
 import styles from "./AboutStats.module.scss";
 
 const stats = [
-  { value: "10+", label: "Hackathons Participated" },
-  { value: "90.19%", label: "Diploma Score" },
+  { value: "Winner", label: "State-Level Project Compition" },
+  { value: "150+", label: "LeetCode Problem Solved" },
   { value: "SIH", label: "2026 Finalist" },
-  { value: "3rd", label: "State-Level Project Prize" },
+  { value: "10+", label: "Hackathons Participated" },
 ];
 
 export default function AboutStats() {
